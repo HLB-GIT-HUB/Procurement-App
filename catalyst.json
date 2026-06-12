@@ -1,0 +1,13 @@
+{
+  "project_name": "procurement-app",
+  "project_id": "YOUR_CATALYST_PROJECT_ID",
+  "project_key": "YOUR_CATALYST_PROJECT_KEY",
+  "environments": {
+    "Development": {
+      "project_url": "https://procurement-app-development.catalyst.zoho.com"
+    },
+    "Production": {
+      "project_url": "https://procurement-app.catalyst.zoho.com"
+    }
+  }
+}

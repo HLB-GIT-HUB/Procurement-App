@@ -1,0 +1,133 @@
+{
+  "_comment": "Catalyst Datastore table definitions – create these tables in the Catalyst console before deploying",
+  "tables": [
+    {
+      "name": "Counters",
+      "columns": [
+        { "name": "type",       "type": "text",   "max_length": 10 },
+        { "name": "lastNumber", "type": "integer" }
+      ]
+    },
+    {
+      "name": "Users",
+      "columns": [
+        { "name": "name",      "type": "text",    "max_length": 100 },
+        { "name": "email",     "type": "text",    "max_length": 150 },
+        { "name": "role",      "type": "text",    "max_length": 20  },
+        { "name": "active",    "type": "boolean"  },
+        { "name": "createdAt", "type": "text",    "max_length": 30  },
+        { "name": "updatedAt", "type": "text",    "max_length": 30  }
+      ]
+    },
+    {
+      "name": "PurchaseRequests",
+      "columns": [
+        { "name": "prNumber",       "type": "text",    "max_length": 20   },
+        { "name": "title",          "type": "text",    "max_length": 200  },
+        { "name": "location",       "type": "text",    "max_length": 100  },
+        { "name": "assetType",      "type": "text",    "max_length": 100  },
+        { "name": "requiredDate",   "type": "text",    "max_length": 30   },
+        { "name": "description",    "type": "text",    "max_length": 2000 },
+        { "name": "items",          "type": "text",    "max_length": 10000},
+        { "name": "totalAmount",    "type": "double"   },
+        { "name": "status",         "type": "text",    "max_length": 30   },
+        { "name": "createdBy",      "type": "text",    "max_length": 30   },
+        { "name": "submittedByName","type": "text",    "max_length": 100  },
+        { "name": "submittedAt",    "type": "text",    "max_length": 30   },
+        { "name": "remarks",        "type": "text",    "max_length": 2000 },
+        { "name": "approvedBy",     "type": "text",    "max_length": 30   },
+        { "name": "approvedAt",     "type": "text",    "max_length": 30   },
+        { "name": "rejectedBy",     "type": "text",    "max_length": 30   },
+        { "name": "rejectedAt",     "type": "text",    "max_length": 30   },
+        { "name": "createdAt",      "type": "text",    "max_length": 30   },
+        { "name": "updatedAt",      "type": "text",    "max_length": 30   }
+      ]
+    },
+    {
+      "name": "Quotations",
+      "columns": [
+        { "name": "qtNumber",           "type": "text",    "max_length": 20    },
+        { "name": "purchaseRequestId",  "type": "text",    "max_length": 30    },
+        { "name": "prNumber",           "type": "text",    "max_length": 20    },
+        { "name": "title",              "type": "text",    "max_length": 200   },
+        { "name": "location",           "type": "text",    "max_length": 100   },
+        { "name": "assetType",          "type": "text",    "max_length": 100   },
+        { "name": "description",        "type": "text",    "max_length": 2000  },
+        { "name": "items",              "type": "text",    "max_length": 50000 },
+        { "name": "vendorNames",        "type": "text",    "max_length": 2000  },
+        { "name": "vendorCount",        "type": "integer"  },
+        { "name": "lowestTotal",        "type": "double"   },
+        { "name": "status",             "type": "text",    "max_length": 30    },
+        { "name": "itSubmittedAt",      "type": "text",    "max_length": 30    },
+        { "name": "itSubmittedBy",      "type": "text",    "max_length": 30    },
+        { "name": "finSubmittedAt",     "type": "text",    "max_length": 30    },
+        { "name": "finSubmittedBy",     "type": "text",    "max_length": 30    },
+        { "name": "approvedSelections", "type": "text",    "max_length": 5000  },
+        { "name": "approvedBy",         "type": "text",    "max_length": 30    },
+        { "name": "approvedAt",         "type": "text",    "max_length": 30    },
+        { "name": "remarks",            "type": "text",    "max_length": 2000  },
+        { "name": "createdBy",          "type": "text",    "max_length": 30    },
+        { "name": "createdAt",          "type": "text",    "max_length": 30    },
+        { "name": "updatedAt",          "type": "text",    "max_length": 30    }
+      ]
+    },
+    {
+      "name": "PurchaseOrders",
+      "columns": [
+        { "name": "poNumber",        "type": "text",    "max_length": 20    },
+        { "name": "qtNumber",        "type": "text",    "max_length": 20    },
+        { "name": "quotationId",     "type": "text",    "max_length": 30    },
+        { "name": "vendorName",      "type": "text",    "max_length": 200   },
+        { "name": "poDate",          "type": "text",    "max_length": 30    },
+        { "name": "deliveryDate",    "type": "text",    "max_length": 30    },
+        { "name": "paymentTerms",    "type": "text",    "max_length": 50    },
+        { "name": "deliveryTerms",   "type": "text",    "max_length": 50    },
+        { "name": "reference",       "type": "text",    "max_length": 100   },
+        { "name": "vendorAddress",   "type": "text",    "max_length": 500   },
+        { "name": "deliveryAddress", "type": "text",    "max_length": 500   },
+        { "name": "terms",           "type": "text",    "max_length": 2000  },
+        { "name": "notes",           "type": "text",    "max_length": 1000  },
+        { "name": "items",           "type": "text",    "max_length": 20000 },
+        { "name": "subTotal",        "type": "double"   },
+        { "name": "taxTotal",        "type": "double"   },
+        { "name": "totalAmount",     "type": "double"   },
+        { "name": "status",          "type": "text",    "max_length": 20    },
+        { "name": "zohoBooksId",     "type": "text",    "max_length": 50    },
+        { "name": "zohoPONumber",    "type": "text",    "max_length": 50    },
+        { "name": "zohoBooksUrl",    "type": "text",    "max_length": 300   },
+        { "name": "syncedAt",        "type": "text",    "max_length": 30    },
+        { "name": "createdBy",       "type": "text",    "max_length": 30    },
+        { "name": "createdByName",   "type": "text",    "max_length": 100   },
+        { "name": "issuedAt",        "type": "text",    "max_length": 30    },
+        { "name": "createdAt",       "type": "text",    "max_length": 30    },
+        { "name": "updatedAt",       "type": "text",    "max_length": 30    }
+      ]
+    },
+    {
+      "name": "History",
+      "columns": [
+        { "name": "entityType", "type": "text",  "max_length": 20   },
+        { "name": "entityId",   "type": "text",  "max_length": 30   },
+        { "name": "action",     "type": "text",  "max_length": 50   },
+        { "name": "userId",     "type": "text",  "max_length": 30   },
+        { "name": "userName",   "type": "text",  "max_length": 100  },
+        { "name": "userRole",   "type": "text",  "max_length": 20   },
+        { "name": "remarks",    "type": "text",  "max_length": 2000 },
+        { "name": "createdAt",  "type": "text",  "max_length": 30   }
+      ]
+    }
+  ],
+  "filestore_folders": [
+    "quotation-attachments"
+  ],
+  "environment_variables": [
+    "AZURE_TENANT_ID",
+    "AZURE_CLIENT_ID",
+    "ZOHO_CLIENT_ID",
+    "ZOHO_CLIENT_SECRET",
+    "ZOHO_REFRESH_TOKEN",
+    "ZOHO_BOOKS_ORG_ID",
+    "REDIRECT_URI",
+    "CLIENT_ORIGIN"
+  ]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcureFlow – Procurement Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- MSAL for Azure AD -->
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     AUTH SCREEN
+════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg width="24" height="24" fill="none" stroke="#f0a500" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ProcureFlow</h1>
+        <span>Procurement Management System</span>
+      </div>
+    </div>
+    <h2>Welcome Back</h2>
+    <p>Sign in with your Microsoft corporate account to access the procurement portal.</p>
+    <button class="btn-azure" id="btn-login" onclick="Auth.login()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.5 2.5H2.5V11.5H11.5V2.5Z" fill="#f25022"/>
+        <path d="M21.5 2.5H12.5V11.5H21.5V2.5Z" fill="#7fba00"/>
+        <path d="M11.5 12.5H2.5V21.5H11.5V12.5Z" fill="#00a4ef"/>
+        <path d="M21.5 12.5H12.5V21.5H21.5V12.5Z" fill="#ffb900"/>
+      </svg>
+      Sign in with Microsoft Azure AD
+    </button>
+    <p class="login-footer">Powered by Microsoft Azure Active Directory.<br/>Contact IT for access issues.</p>
+
+    <!-- Demo role picker – shown only when MSAL unavailable (preview / local dev) -->
+    <div id="demo-banner" style="display:none;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Demo Mode – Enter as Role</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <a href="?demo=admin"   style="display:block;padding:10px;background:#1a2e4a;color:#fff;border-radius:8px;font-size:13px;font-weight:500;text-align:center;text-decoration:none">Admin</a>
+        <a href="?demo=founder" style="display:block;padding:10px;background:#2d5082;color:#fff;border-radius:8px;font-size:13px;font-weight:500;text-align:center;text-decoration:none">Founder</a>
+        <a href="?demo=finance" style="display:block;padding:10px;background:#27ae60;color:#fff;border-radius:8px;font-size:13px;font-weight:500;text-align:center;text-decoration:none">Finance</a>
+        <a href="?demo=it"      style="display:block;padding:10px;background:#f0a500;color:#1a2e4a;border-radius:8px;font-size:13px;font-weight:600;text-align:center;text-decoration:none">IT Dept</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Show demo banner when MSAL unavailable or ?demo param present
+  if (typeof msal === 'undefined' || new URLSearchParams(location.search).get('demo')) {
+    document.getElementById('demo-banner').style.display = 'block';
+    document.getElementById('btn-login').style.display   = 'none';
+  }
+</script>
+
+<!-- ════════════════════════════════════════
+     MAIN APP
+════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg width="20" height="20" fill="none" stroke="#1a2e4a" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </div>
+      <div class="sidebar-logo-text">
+        <h2>ProcureFlow</h2>
+        <span>Procurement Portal</span>
+      </div>
+    </div>
+
+    <div class="sidebar-user" id="sidebar-user">
+      <div class="user-avatar" id="user-avatar-text">U</div>
+      <div class="user-info">
+        <div class="name" id="sidebar-user-name">Loading...</div>
+        <div class="role" id="sidebar-user-role">—</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <!-- Filled dynamically based on role -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="Auth.logout()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="page-title">Dashboard</h2>
+        <p id="page-subtitle">Overview of procurement activities</p>
+      </div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+
+    <main class="page-content" id="page-content">
+      <!-- Pages rendered here -->
+    </main>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     MODALS
+════════════════════════════════════════ -->
+
+<!-- Approval / Rejection Modal -->
+<div class="modal-overlay" id="modal-approval">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3 id="modal-approval-title">Review Request</h3>
+      <button class="modal-close" onclick="UI.closeModal('modal-approval')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="modal-approval-detail"></div>
+      <div class="form-group" style="margin-top:16px;">
+        <label class="form-label">Remarks <span style="color:var(--text-muted)">(required for rejection)</span></label>
+        <textarea class="form-control" id="approval-remarks" rows="4" placeholder="Enter your remarks here..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="UI.closeModal('modal-approval')">Cancel</button>
+      <button class="btn btn-danger" id="btn-reject-action">Reject</button>
+      <button class="btn btn-success" id="btn-approve-action">Approve</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Detail Modal -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h3 id="modal-detail-title">Details</h3>
+      <button class="modal-close" onclick="UI.closeModal('modal-detail')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-detail-body"></div>
+    <div class="modal-footer" id="modal-detail-footer">
+      <button class="btn btn-outline" onclick="UI.closeModal('modal-detail')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quotation Comparison Modal -->
+<div class="modal-overlay" id="modal-comparison">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h3>Quotation Comparison</h3>
+      <button class="modal-close" onclick="UI.closeModal('modal-comparison')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-comparison-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="UI.closeModal('modal-comparison')">Cancel</button>
+      <button class="btn btn-success" id="btn-approve-quotation">Approve Selected Vendors</button>
+    </div>
+  </div>
+</div>
+
+<!-- File Upload Modal -->
+<div class="modal-overlay" id="modal-upload">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3>Attach Vendor Quotation</h3>
+      <button class="modal-close" onclick="UI.closeModal('modal-upload')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-upload-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="UI.closeModal('modal-upload')">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-upload">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/purchase-request.js"></script>
+<script src="js/quotation.js"></script>
+<script src="js/purchase-order.js"></script>
+<script src="js/vendors.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
